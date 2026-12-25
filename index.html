@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Team Appt Board (Viewer)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 24px auto; padding: 0 16px; background: #f7f8fa; color: #1f2937; }
+    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; background: #eef2ff; color: #3730a3; }
+    .item { border-top: 1px solid #f1f5f9; padding: 12px 0; }
+    .item:first-child { border-top: 0; }
+    .meta { color: #6b7280; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Team Appt 行程看板</h1>
+  <div class="card">
+    <span class="badge">最新 Update</span>
+    <p id="notice">暂无最新变更，请以列表时间为准。</p>
+  </div>
+  <div class="card" id="list"></div>
+
+  <script>
+    const DATA = {
+      notice: "2026-12-25 更新：所有行程以本页为准，如需改期请私信统一安排。",
+      appts: [
+        { date: "2026-12-28 14:00", title: "MORI PARK @ TAMU", owner: "Syahmi", status: "确认" }
+      ]
+    };
+    document.getElementById("notice").textContent = DATA.notice;
+    const list = document.getElementById("list");
+    list.innerHTML = DATA.appts.map(a => `
+      <div class="item">
+        <div><strong>${a.date}</strong> · ${a.title} <span class="badge">${a.status}</span></div>
+        <div class="meta">对接人/备注：${a.owner}</div>
+      </div>
+    `).join("");
+  </script>
+</body>
+</html>
